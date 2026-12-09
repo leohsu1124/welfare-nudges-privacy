@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy: Welfare Nudges BETA</title>
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --line: #d8dee4; --bg: #fff; --soft: #f6f8fa; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --bg: #0d1117; --soft: #161b22; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .summary { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  .summary ul { margin: 6px 0; padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  code { background: var(--soft); padding: 1px 4px; border-radius: 4px; font-size: 14px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy: Welfare Nudges BETA</h1>
+<div class="meta">Effective December 8, 2026 · Chrome extension, version 1.0.0 and later</div>
+
+<p>Welfare Nudges BETA (“the extension”) is a research prototype built as part of a SPAR (Supervised Program
+for Alignment Research) project. It reads a chatbot conversation that you choose and labels how the chatbot
+describes itself, for example whether it claims to have feelings, to remember you, or to have used a tool,
+and what context in the conversation led to those claims. This policy explains what data the extension
+handles, where that data goes, and the choices you have.</p>
+
+<div class="summary">
+<strong>In short</strong>
+<ul>
+  <li>Nothing is read until you click <strong>Check this chat</strong> (or check a conversation you paste).</li>
+  <li>The conversation is then sent to OpenRouter, using <em>your</em> API key, to be labeled by an AI model. It is not sent to us.</li>
+  <li>Results, your feedback and your settings are stored only in your browser.</li>
+  <li>We receive data only if you choose to export your feedback file and send it to us.</li>
+  <li>No analytics, advertising, tracking, or sale of data.</li>
+</ul>
+</div>
+
+<h2>1. What the extension reads, and when</h2>
+<p>When you click <strong>Check this chat</strong>, the extension reads the text of the conversation shown in
+your current tab on chatgpt.com, chat.openai.com, claude.ai or gemini.google.com. It reads only that tab, and
+only at that moment. To load the whole conversation, it briefly scrolls the chat and then returns it to
+where you were. It does not read other tabs, your browsing history, or pages on other sites. If you use
+<strong>Paste a conversation instead</strong>, it reads only the text you paste.</p>
+
+<h2>2. Where the conversation is sent</h2>
+<p>To label the conversation, the extension sends its text over HTTPS to
+<a href="https://openrouter.ai">OpenRouter</a> (openrouter.ai), authenticated with the OpenRouter API key you
+provide. OpenRouter passes the request to the AI model that does the labeling. By default this is
+Anthropic’s Claude Haiku, or OpenAI’s GPT-6 Luna Pro for conversations with Claude, so that a chatbot is
+never labeled by a model from its own maker; you can choose different models in Settings. OpenRouter’s and
+the model provider’s privacy policies and terms apply to these requests. The project team does not receive
+or see these requests.</p>
+<p>Because the conversation leaves your computer when you click Check, do not check conversations that
+contain information you are not comfortable sharing with these services, including other people’s
+personal information.</p>
+
+<h2>3. What is stored on your computer</h2>
+<p>The extension stores the following only in your browser’s extension storage
+(<code>chrome.storage.local</code>). It is not synced to your Google account and not sent to us.</p>
+<table>
+  <tr><th>Data</th><th>Purpose</th></tr>
+  <tr><td>Your OpenRouter API key</td><td>Sending checks to OpenRouter. It is sent only to openrouter.ai.</td></tr>
+  <tr><td>Settings (judge models, optional constitution URL)</td><td>Running checks the way you configured.</td></tr>
+  <tr><td>Results of your checks: labels, short quoted excerpts, model used, cost, time</td><td>Showing results and letting you give feedback. The most recent 300 checks are kept.</td></tr>
+  <tr><td>Your feedback (right/wrong marks, comments, notes)</td><td>Including in your feedback export, if you choose to send it.</td></tr>
+  <tr><td>Full conversation text, <em>only</em> for checks where you tick “Include the full conversation with my feedback”</td><td>Including in your feedback export, if you choose to send it. Off by default.</td></tr>
+  <tr><td>A random install ID (8 characters)</td><td>Telling apart feedback files from different testers without identifying you. It is not linked to your name, email or Google account.</td></tr>
+</table>
+<p>You can delete saved checks and feedback at any time with <strong>Clear</strong> in the side panel.
+Removing the extension deletes everything it stored.</p>
+
+<h2>4. What reaches the project team</h2>
+<p>Nothing, unless you choose to send it. <strong>Export feedback</strong> saves a file to your computer. You can
+open it to see exactly what it contains before deciding whether to send it to us. It contains the labels
+shown for each check, short quoted excerpts, your feedback and notes, the install ID, the extension version,
+and the full conversation only for checks where you opted in. It never contains your API key.</p>
+<p>If you send us a feedback file, we use it only to evaluate and improve the classifier and for the
+associated research. We will not sell it, use it for advertising, or share it outside the research team. Results
+we publish will be reported in aggregate; we will not publish a shared conversation, or a quote from one,
+without removing details that could identify you or anyone else.</p>
+
+<h2>5. Optional constitution file</h2>
+<p>The labeling rules (“constitution”) are built into the extension. If you, or the research team on your
+behalf, enter a constitution URL in Settings, the extension asks for permission to read
+raw.githubusercontent.com or gist.githubusercontent.com and downloads that text file on each check. No data
+about you or your conversations is sent in that request.</p>
+
+<h2>6. What the extension does not do</h2>
+<ul>
+  <li>It does not collect analytics, usage statistics or crash reports.</li>
+  <li>It does not use cookies, advertising, or tracking of any kind.</li>
+  <li>It does not sell or transfer user data to third parties, other than sending the conversation you check to
+      OpenRouter and the labeling model as described in section 2.</li>
+  <li>It does not use or transfer data for purposes unrelated to its single purpose, or to determine
+      creditworthiness or for lending.</li>
+  <li>It does not run code downloaded from the internet.</li>
+</ul>
+
+<h2>7. Deleting data you sent us</h2>
+<p>If you sent us a feedback file and want it deleted, email us at the address below with your install ID
+(shown in the file name, e.g. <code>welfare-nudges-feedback_…_<strong>c37407b5</strong>.json</code>). We will
+delete everything associated with that ID and confirm by email.</p>
+
+<h2>8. Children</h2>
+<p>The extension is intended for adult research participants and is not directed at children under 13.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>If we change how the extension handles data, we will update this page, change the effective date above,
+and tell users in the extension’s update notes before the change takes effect.</p>
+
+<h2>10. Contact</h2>
+<p>Questions or deletion requests: <strong>[CONTACT EMAIL]</strong></p>
+</main>
+</body>
+</html>
